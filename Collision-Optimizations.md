@@ -1,8 +1,7 @@
 # Implemented
 
-### Preliminary Per-Body Broadphase AABB Prior to Fixture AABB Test
+**Preliminary Per-Body Broadphase AABB Prior to Fixture AABB Test**
 * Greatly reduces collision detection time for bodies containing more than one fixture.
-
 
 # Proposed
 
