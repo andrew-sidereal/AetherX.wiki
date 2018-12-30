@@ -9,7 +9,7 @@ Similar to how a body may "sleep" to reduce computation, if a body is outside of
 When hibernation is enabled, it instantiates a HibernationManager, accessible via World.HibernationManager.
 
 Internally, HibernationManager instantiates its own world object to store hibernated bodies. 
-IDEA: What if that world also had hibernation enabled? Multiple levels of hibernation? Interesting. Need to think about it more.
+IDEA: What if that world also had hibernation enabled? Multiple levels of hibernation? Interesting. Need to think about it more. I really like the idea of doing this multiple layers down. Each layer should "fatten" the active area. This will allow each "hibernated" world to stay lean without a TON of bodies. The amount of "fattening" of AA could be automatically adjusted to attempt to balance the number of bodies between all hibernated worlds. Decrease the amount of "fattening" to push more bodies deeper into hibernation. Add more hibernated worlds as needed. Multithreading could be a big win here. 
 
 HibernationManager has a collection of "ActiveAreas" ("AA"), which are positions and radii. They can be locked to a given body to track the body's movement. They also contain a collection of references to all bodies within them.
   
@@ -32,4 +32,5 @@ HibernationManager has "Update" called on it each frame. It..
 
 TODO: specify above where bodies get hibernated...
 TODO: this calculation above also happens against the hibernated world. events move bodies back to the active world.
+
  
