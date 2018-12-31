@@ -22,16 +22,32 @@ TRUE = if no collisions occur within the AA (for any bodies within it), then the
 FALSE = AA never expires. it must be manually removed.
 
 HibernationManager has "Update" called on it each frame. It..
-  moves each "ActiveArea" to match its associated body's position, if it has one.
-  loops through all bodies in or partially within the AA and updates their enum status. It could also be updated to "outside" if the body has left.
+
+  0. flushes all bodies from unhibernate list into active game world, clears list.
+  1. moves each "ActiveArea" to match its associated body's position, if it has one.
+
+Within "active" world...
+
+  2. loops through all bodies in or partially within the AA and updates their enum status. It could also be updated to "outside" if the body has left.
   this is done by creating an AABB via the position and radius and querying the world. http://www.iforce2d.net/b2dtut/world-querying
   event fires for each body when its enum status changes...
-     if changing to "totally within" then if that body has an AA area with ExpirationEnabled, then that AA area is removed. 
-     if changing to "partially within" or "outside" and that body has a non-zero linear velocity and/or a non-zero angular velocity, then it has its own expiring AA created to track it, if it doesn't already have one.
-     if changing to "outside" then it is removed from the tracked collection of bodies.
+     * if changing to "totally within" then if that body has an AA area with ExpirationEnabled, then that AA area is removed. 
+     * if changing to "partially within" or "outside" and that body has a non-zero linear velocity and/or a non-zero angular velocity, then it has its own expiring AA created to track it, if it doesn't already have one. (when AAs are created, the first thing they do is populate with all bodies within them.)
+
+Once all AA have been updated, loop over all AA again, and for each body "outside" of the AA, search all other AAs to see if they have the body in any state other than "outside." if not, hibernate the body. either way, remove the body from the list.
+ 
+Next... we see if any bodies need to be unhibernated...
+
+each AA... queries for any bodies which collide with its AABB... then does radius check to see if body's radius is within it at all. if it is, then body is removed from hibernation world and added to a "unhibernate" list. 
+NOTE: this should be done on its own thread...?
+
+each body will have to store its "lastCollisionTickTime" in order to determine how long it has been since collision. hook some global event with hibernation manager.
+
+    
 
 TODO: specify above where bodies get hibernated...
 TODO: this calculation above also happens against the hibernated world. events move bodies back to the active world.
 
 TestBed:
+highlight bodies which have recently collided, get dimmer when it has been a long time.
 two worlds rendered -- like the multithreaded world example (https://i.imgur.com/AvnV4g6.png). ability to see things going to and from the active world. render AA as well. color objects based on whether they're partial, in, or out. 
