@@ -33,4 +33,5 @@ HibernationManager has "Update" called on it each frame. It..
 TODO: specify above where bodies get hibernated...
 TODO: this calculation above also happens against the hibernated world. events move bodies back to the active world.
 
- 
+TestBed:
+two worlds rendered -- like the multithreaded world example (https://i.imgur.com/AvnV4g6.png). ability to see things going to and from the active world. render AA as well. color objects based on whether they're partial, in, or out. 
