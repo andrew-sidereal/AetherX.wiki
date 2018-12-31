@@ -43,11 +43,6 @@ NOTE: this should be done on its own thread...?
 
 each body will have to store its "lastCollisionTickTime" in order to determine how long it has been since collision. hook some global event with hibernation manager.
 
-    
-
-TODO: specify above where bodies get hibernated...
-TODO: this calculation above also happens against the hibernated world. events move bodies back to the active world.
-
 TestBed:
 highlight bodies which have recently collided, get dimmer when it has been a long time.
 two worlds rendered -- like the multithreaded world example (https://i.imgur.com/AvnV4g6.png). ability to see things going to and from the active world. render AA as well. color objects based on whether they're partial, in, or out. 
