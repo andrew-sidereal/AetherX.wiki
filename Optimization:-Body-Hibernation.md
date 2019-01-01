@@ -46,3 +46,6 @@ each body will have to store its "lastCollisionTickTime" in order to determine h
 TestBed:
 highlight bodies which have recently collided, get dimmer when it has been a long time.
 two worlds rendered -- like the multithreaded world example (https://i.imgur.com/AvnV4g6.png). ability to see things going to and from the active world. render AA as well. color objects based on whether they're partial, in, or out. 
+ 
+LeaveActiveAreaBehavior = CreateOwn, Destroy(?)
+OwnActiveAreaExpireBehavior = Destroy, Hibernate
