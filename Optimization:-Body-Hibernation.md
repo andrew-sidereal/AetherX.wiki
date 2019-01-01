@@ -49,3 +49,6 @@ two worlds rendered -- like the multithreaded world example (https://i.imgur.com
  
 LeaveActiveAreaBehavior = CreateOwn, Destroy(?)
 OwnActiveAreaExpireBehavior = Destroy, Hibernate
+
+BUG: radius collision isn't precise... a bit off... usually collides before circles touch, but sometimes after. 
+BUG: edge shapes no longer unhibernate.
