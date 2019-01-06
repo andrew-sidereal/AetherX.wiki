@@ -55,3 +55,8 @@ two worlds rendered -- like the multithreaded world example (https://i.imgur.com
 TODO:  
 OwnActiveAreaExpireBehavior = Destroy, Hibernate
 
+IDEA:
+
+
+OPTIMIZATION:
+body unique int identifiers which may be looked up by dictionary look-up, rather than loop searches. perhaps create an extension of List which automatically creates this dictionary/hash look-up table and maintains it... then just replace each body list with this... can then use for fixtures and such too... just need them to inherit an IUniquelyIdentified interface which provides the Id. 
