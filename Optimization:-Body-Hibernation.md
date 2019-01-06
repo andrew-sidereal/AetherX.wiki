@@ -56,7 +56,7 @@ TODO:
 OwnActiveAreaExpireBehavior = Destroy, Hibernate
 
 IDEA:
-
+add to an AA's expiration time whenever it has a body added... seems sensible. 
 
 OPTIMIZATION:
 body unique int identifiers which may be looked up by dictionary look-up, rather than loop searches. perhaps create an extension of List which automatically creates this dictionary/hash look-up table and maintains it... then just replace each body list with this... can then use for fixtures and such too... just need them to inherit an IUniquelyIdentified interface which provides the Id. 
