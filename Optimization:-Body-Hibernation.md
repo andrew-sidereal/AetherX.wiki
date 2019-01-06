@@ -43,12 +43,15 @@ NOTE: this should be done on its own thread...?
 
 each body will have to store its "lastCollisionTickTime" in order to determine how long it has been since collision. hook some global event with hibernation manager.
 
+when a body-tracking AA expires...
+   one AA update loop executes, which will override collision checking to simply set all bodies as "totallyoutside"...
+   this will do the usual logic of checking to see if they're in another AA, otherwise hibernating.
+after all AA updating, remove all expired AAs. they should have no bodies within them at this point, due to the above.
+
 TestBed:
 highlight bodies which have recently collided, get dimmer when it has been a long time.
 two worlds rendered -- like the multithreaded world example (https://i.imgur.com/AvnV4g6.png). ability to see things going to and from the active world. render AA as well. color objects based on whether they're partial, in, or out. 
- 
-LeaveActiveAreaBehavior = CreateOwn, Destroy(?)
+
+TODO:  
 OwnActiveAreaExpireBehavior = Destroy, Hibernate
 
-BUG: radius collision isn't precise... a bit off... usually collides before circles touch, but sometimes after. 
-BUG: edge shapes no longer unhibernate.
