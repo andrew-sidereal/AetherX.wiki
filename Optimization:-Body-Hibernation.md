@@ -64,3 +64,6 @@ FUTURE OPTIMIZATIONS:
 
 LIMITATIONS/FUTURE ENHANCEMENTS:
 - Doesn't support joints, controllers, etc., only bodies. I think joints is the most important to add. Perhaps extend each body-tracking active area to instead be able to track a collection of bodies joined by joints. my game won't use joints for now, so not a priority for me at the moment. My game will use controllers, but they'll have huge effect areas and I don't want to use hibernation on them, otherwise they'll wake far too many objects. 
+
+TODO: 
+- Add ability to toggle debug view for hibernation.
