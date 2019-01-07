@@ -58,8 +58,9 @@ OwnActiveAreaExpireBehavior = Destroy, Hibernate
 IDEA:
 add to an AA's expiration time whenever it has a body added... seems sensible. 
 
-OPTIMIZATION:
-body unique int identifiers which may be looked up by dictionary look-up, rather than loop searches. perhaps create an extension of List which automatically creates this dictionary/hash look-up table and maintains it... then just replace each body list with this... can then use for fixtures and such too... just need them to inherit an IUniquelyIdentified interface which provides the Id. 
+FUTURE OPTIMIZATIONS:
+* body unique int identifiers which may be looked up by dictionary look-up, rather than loop searches. perhaps create an extension of List which automatically creates this dictionary/hash look-up table and maintains it... then just replace each body list with this... can then use for fixtures and such too... just need them to inherit an IUniquelyIdentified interface which provides the Id. 
+* now that all bodies are within an active area, and we can easily find those AA which overlap, we can use this to reduce the number of bodies to evaluate for collision detection. for each body, only compare body AABB collisions with those bodies in the same AA or AA which touch this AA. This should be VERY fast. the cost is organizing bodies into the AA, and we're already paying for that with hibernation logic itself.
 
 LIMITATIONS/FUTURE ENHANCEMENTS:
 - Doesn't support joints, controllers, etc., only bodies. I think joints is the most important to add. Perhaps extend each body-tracking active area to instead be able to track a collection of bodies joined by joints. my game won't use joints for now, so not a priority for me at the moment. My game will use controllers, but they'll have huge effect areas and I don't want to use hibernation on them, otherwise they'll wake far too many objects.
