@@ -60,3 +60,6 @@ add to an AA's expiration time whenever it has a body added... seems sensible.
 
 OPTIMIZATION:
 body unique int identifiers which may be looked up by dictionary look-up, rather than loop searches. perhaps create an extension of List which automatically creates this dictionary/hash look-up table and maintains it... then just replace each body list with this... can then use for fixtures and such too... just need them to inherit an IUniquelyIdentified interface which provides the Id. 
+
+LIMITATIONS/FUTURE ENHANCEMENTS:
+- Doesn't support joints, controllers, etc., only bodies. I think joints is the most important to add. Perhaps extend each body-tracking active area to instead be able to track a collection of bodies joined by joints. my game won't use joints for now, so not a priority for me at the moment. My game will use controllers, but they'll have huge effect areas and I don't want to use hibernation on them, otherwise they'll wake far too many objects.
