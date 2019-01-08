@@ -66,3 +66,9 @@ FUTURE OPTIMIZATIONS:
 LIMITATIONS/FUTURE ENHANCEMENTS:
 - Doesn't support joints, controllers, etc., only bodies. I think joints is the most important to add. Perhaps extend each body-tracking active area to instead be able to track a collection of bodies joined by joints. my game won't use joints for now, so not a priority for me at the moment. My game will use controllers, but they'll have huge effect areas and I don't want to use hibernation on them, otherwise they'll wake far too many objects. 
 
+IDEAS:
+- Ability to mark objects (controllers, bodies) HibernationBehavior to...
+*  DestroyOnHibernate -- e.g. missiles, bullets
+*  NeverHibernateWakeNearby -- e.g. bodies with joints... meh.
+*  NeverHibernateDoNotWakeNearby -- e.g. large controller areas.
+*  Hibernate -- e.g. default bodies. this is typical behavior.
