@@ -73,3 +73,10 @@ IDEAS:
 *  NeverHibernateDoNotWakeNearby -- e.g. large controller areas.
 *  Hibernate -- e.g. default bodies. this is typical behavior.
 - Ability to work with joints... when checking if a bodyAA is expired, check if it has a body joined to it with a joint. if it does, only remove that bodyAA if the other one is ready too... must remove all jointed bodyAAs at the same time... at which time the joints also get hibernated. Other way too -- if unhibernating, must also unhibernate all associated joints and their bodies... recursive...
+
+
+TODO: 
+- enable hibernation for all tests by:
+* move the hibernate-specific debug view to debug view itself. hibernation rendering should be a flag.
+* add "h" hotkey to toggle to base test
+- then, test all other tests to see how it works.
