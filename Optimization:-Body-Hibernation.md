@@ -76,7 +76,6 @@ IDEAS:
 
 
 TODO: 
-- update perf metrics to show # hibernated bodies and total.
 - enable smooth toggle/untoggle of hibernation. 
 - move hibernation toggle to base Test.cs
 - enable hibernated body rendering by default
