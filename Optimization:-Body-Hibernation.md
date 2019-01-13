@@ -76,6 +76,10 @@ IDEAS:
 
 
 TODO: 
+- enable smooth toggle/untoggle of hibernation. 
+- move hibernation toggle to base Test.cs
+- enable hibernated body rendering by default
+- optimize rendering to only render what is currently in the view region.
 - enable hibernation for all tests by:
 * move the hibernate-specific debug view to debug view itself. hibernation rendering should be a flag.
 * add "h" hotkey to toggle to base test
