@@ -90,4 +90,6 @@ TODO:
 BUGS:
 - joints don't survive hibernation
 - if bodies are within eachother's AA, they won't hibernate... they must leave eachother's AA entirely. if they all are expired, then they all hibernate.. or if no collision for Xsec then hibernate. TBD.
-- conveyer doesn't work... probably due to events not surviving hibernation.
+- conveyer doesn't work... probably due to events not surviving hibernation. 
+     - fix1: could use IDs instead of ref checks.
+     - fix2: don't deep clone, just remove and add same object.
