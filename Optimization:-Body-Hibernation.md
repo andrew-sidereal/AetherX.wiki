@@ -93,3 +93,6 @@ BUGS:
 - conveyer doesn't work... probably due to events not surviving hibernation. 
      - fix1: could use IDs instead of ref checks.
      - fix2: don't deep clone, just remove and add same object.
+
+TODO: 
+- move isExpired to baseAA. bodytracking uses timer, independentAA uses manual set.
